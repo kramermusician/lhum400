@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real-World Readiness Audit | LHUM400</title>
+  <title>Real-World Readiness Audit | LHUM400 Spring 2027</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     /* ── Reset & Base ─────────────────────────────────────── */
@@ -67,6 +67,18 @@
       outline: none; transition: border-color 0.2s;
     }
     .name-row input:focus { border-color: var(--accent); }
+    .section-pick { margin-bottom: 22px; }
+    .section-pick .pick-label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+    .section-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .section-btn {
+      flex: 1; min-width: 90px; padding: 14px 10px; border: 2px solid var(--border);
+      border-radius: var(--radius); background: #fff; color: var(--navy);
+      font-size: 1.25rem; font-weight: 800; font-family: inherit; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .section-btn:hover { border-color: var(--accent); background: var(--accent-lt); }
+    .section-btn.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .section-btn small { display: block; font-size: 0.7rem; font-weight: 600; opacity: 0.75; }
 
     /* ── Buttons ──────────────────────────────────────────── */
     .btn {
@@ -202,7 +214,7 @@
     .footer-attr { font-size: 0.72rem; color: var(--light); margin-top: 32px; text-align: center; font-style: italic; }
 
     /* ═══════════════════════════════════════════════════════
-       PRINT STYLES — max 2 pages
+       PRINT STYLES: report, about you, resources
     ═══════════════════════════════════════════════════════ */
     @media print {
       @page { size: letter; margin: 0.42in 0.5in; }
@@ -284,13 +296,71 @@
 
       .p2-footer { margin-top: 12pt; font-size: 6.5pt; color: #888; font-style: italic; text-align: center; }
     }
+  
+    /* ── Spring 2027 additions ────────────────────────────── */
+    .rating-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .rating-btn { min-width: 0; }
+    @media (max-width: 520px) {
+      .container { padding: 28px 16px 60px; }
+      .app-header { flex-direction: column; gap: 2px; padding: 12px 16px; }
+      .rating-grid { gap: 6px; }
+      .rating-btn { aspect-ratio: auto; min-height: 76px; padding: 8px 2px; }
+      .rating-btn .num { font-size: 1.3rem; }
+      .rating-btn .lbl { font-size: 0.55rem; }
+      .toolkit-grid { grid-template-columns: 1fr; }
+      .domain-row-name { width: 120px; font-size: 0.75rem; }
+    }
+    .name-row select {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+      border-radius: var(--radius); font-size: 1rem; font-family: inherit; background: #fff;
+    }
+    .privacy-note {
+      font-size: 0.85rem; color: var(--mid); background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px; margin: 0 0 24px;
+    }
+    .resume-note {
+      font-size: 0.9rem; background: #fff7e0; border: 1px solid #f0d78c; border-radius: var(--radius);
+      padding: 12px 14px; margin-bottom: 20px; display: none;
+    }
+    .resume-note.visible { display: block; }
+    .form-error { color: #9b2c2c; font-size: 0.85rem; margin: -14px 0 18px; min-height: 1em; }
+    .open-hint { font-size: 0.9rem; color: var(--mid); margin: -16px 0 16px; }
+    .open-answer {
+      width: 100%; min-height: 170px; padding: 12px 14px; border: 1.5px solid var(--border);
+      border-radius: var(--radius); font-size: 1rem; font-family: inherit; line-height: 1.5;
+      resize: vertical; outline: none; margin-bottom: 8px;
+    }
+    .open-answer:focus { border-color: var(--accent); }
+    .open-count { font-size: 0.75rem; color: var(--light); margin-bottom: 20px; }
+    .about-block { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; background: var(--card); }
+    .about-q { font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .about-a { font-size: 0.9rem; white-space: pre-wrap; }
+    .send-box {
+      border: 1.5px solid var(--accent); background: var(--accent-lt); border-radius: var(--radius);
+      padding: 14px 16px; margin: 24px 0 8px; font-size: 0.92rem;
+    }
+    .send-box .send-status { font-weight: 700; margin-top: 6px; }
+    .send-status.ok { color: #155724; }
+    .send-status.err { color: #9b2c2c; }
+
+    @media print {
+      #screen-open { display: none !important; }
+      .p-all { page-break-inside: avoid; break-inside: avoid; }
+      .p-about { margin-top: 14pt; }
+      .p-about h2 { font-size: 12pt; font-weight: 700; margin-bottom: 2pt; }
+      .p-about > p { font-size: 7.5pt; color: #555; margin-bottom: 8pt; }
+      .p-about-item { margin-bottom: 8pt; page-break-inside: avoid; break-inside: avoid; }
+      .p-about-q { font-size: 8pt; font-weight: 700; color: var(--navy); margin-bottom: 2pt; }
+      .p-about-a { font-size: 8.5pt; white-space: pre-wrap; line-height: 1.4; border-left: 2pt solid #ddd; padding-left: 6pt; }
+    }
   </style>
+
 </head>
 <body>
 
 <div class="app-header">
   <h1>Real-World Readiness Audit</h1>
-  <span>LHUM400 &nbsp;|&nbsp; Summer 2026 &nbsp;|&nbsp; Prof. Kramer Gibson &nbsp;|&nbsp; Berklee College of Music</span>
+  <span>LHUM400 &nbsp;|&nbsp; Spring 2027 &nbsp;|&nbsp; Prof. Kramer Gibson &nbsp;|&nbsp; Berklee College of Music</span>
 </div>
 <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
 
@@ -298,43 +368,75 @@
 <div id="screen-intro" class="screen active">
   <div class="container">
     <h2 class="intro-title">Real-World Readiness Audit</h2>
-    <p class="intro-subtitle">LHUM400 &nbsp;&middot;&nbsp; Week 1 &nbsp;&middot;&nbsp; Summer 2026</p>
+    <p class="intro-subtitle">LHUM400 &nbsp;&middot;&nbsp; Week 1 &nbsp;&middot;&nbsp; Spring 2027 &nbsp;&middot;&nbsp; about 15 minutes</p>
+    <div id="resume-note" class="resume-note">You started this audit earlier on this device. Your answers are still here, so you can pick up where you stopped.</div>
     <div class="intro-body">
-      <p>This is a 20-question self-audit covering the practical skills, systems, and decisions you will need within twelve months of leaving Berklee. There are no right answers here, only honest ones.</p>
-      <p>Rate yourself 1 to 5 on each question. At the end you will get a Readiness Score, a per-domain breakdown, a personalized action plan, and a resource toolkit you can download and keep.</p>
-      <p>This is not a graded assignment. It is a private map of your starting point. We will re-take this survey in Week 12 and compare.</p>
+      <p>This audit has 20 quick ratings and 4 short written questions. The ratings show where you stand on the skills and plans you need in your first year after Berklee.</p>
+      <p>Rate each item from 1 to 5. At the end you get a score for each area, three steps for this week, and a list of resources you can keep.</p>
+      <p>Then you write four short answers about yourself. I read them to build your own issue of <i>Momentum</i>, a career magazine you get in week 2.</p>
+      <p>This is not graded. We take the same audit again in week 15 and compare.</p>
     </div>
     <table class="scale-table">
       <thead><tr><th class="rating-num">Rating</th><th>What it means</th></tr></thead>
       <tbody>
-        <tr><td class="rating-num">1</td><td>I have not started. The thing does not exist yet.</td></tr>
-        <tr><td class="rating-num">2</td><td>I have thought about it but have not acted.</td></tr>
+        <tr><td class="rating-num">1</td><td>I have not started, so it does not exist yet.</td></tr>
+        <tr><td class="rating-num">2</td><td>I have thought about it, but I have not acted.</td></tr>
         <tr><td class="rating-num">3</td><td>I have started, but it is partial or out of date.</td></tr>
-        <tr><td class="rating-num">4</td><td>I have a working version. It is real and current.</td></tr>
-        <tr><td class="rating-num">5</td><td>I have a polished, current, public-ready version that other people use or see.</td></tr>
+        <tr><td class="rating-num">4</td><td>I have a working version that is real and current.</td></tr>
+        <tr><td class="rating-num">5</td><td>I have a polished, current version that other people see or use.</td></tr>
       </tbody>
     </table>
+    <div class="section-pick">
+      <span class="pick-label" id="section-label">Tap your section</span>
+      <div class="section-btns" role="radiogroup" aria-labelledby="section-label">
+        <button type="button" class="section-btn" role="radio" aria-checked="false" data-sec="001" onclick="pickSection('001')"><small>LHUM-400</small>001</button>
+        <button type="button" class="section-btn" role="radio" aria-checked="false" data-sec="029" onclick="pickSection('029')"><small>LHUM-400</small>029</button>
+        <button type="button" class="section-btn" role="radio" aria-checked="false" data-sec="033" onclick="pickSection('033')"><small>LHUM-400</small>033</button>
+      </div>
+    </div>
     <div class="name-row">
       <div class="field">
-        <label for="student-name">Your name</label>
+        <label for="student-name">Your full name</label>
         <input type="text" id="student-name" placeholder="First Last" autocomplete="name">
       </div>
       <div class="field">
-        <label for="student-email">Berklee email <span style="font-weight:400;color:var(--light)">(optional)</span></label>
-        <input type="email" id="student-email" placeholder="you@berklee.edu" autocomplete="email">
+        <label for="call-me">What name should your magazine call you?</label>
+        <input type="text" id="call-me" placeholder="a nickname or a shorter name">
       </div>
     </div>
+    <div class="name-row">
+      <div class="field">
+        <label for="email">Your Berklee email</label>
+        <input type="email" id="email" placeholder="you@berklee.edu" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="name-row">
+      <div class="field">
+        <label for="majors">Your major or majors</label>
+        <input type="text" id="majors" placeholder="for example, Songwriting">
+      </div>
+      <div class="field">
+        <label for="semester">Which semester are you in at Berklee?</label>
+        <select id="semester">
+          <option value="">Choose one</option>
+          <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
+          <option>9th or later</option><option>I graduate this spring</option>
+        </select>
+      </div>
+    </div>
+    <p id="intro-error" class="form-error"></p>
+    <p class="privacy-note">Your answers come to me. Before your magazine is built, your name is taken off your written answers, and it comes back only on the printed magazine. Please don't write other students' names in your answers.</p>
     <button class="btn btn-primary" onclick="startSurvey()">Begin the audit &rarr;</button>
   </div>
 </div>
 
-<!-- ══ QUESTION ════════════════════════════════════════════ -->
+<!-- ══ RATING QUESTION ════════════════════════════════════ -->
 <div id="screen-question" class="screen">
   <div class="container">
     <div id="domain-label" class="domain-label"></div>
     <p id="q-counter" class="q-counter"></p>
     <p id="q-text" class="q-text"></p>
-    <div class="scale-hint"><span>Not started</span><span>Polished &amp; public</span></div>
+    <div class="scale-hint"><span>Not started</span><span>Polished and public</span></div>
     <div class="rating-grid" id="rating-grid"></div>
     <div id="canned-response" class="canned-response"></div>
     <div class="q-nav">
@@ -344,11 +446,27 @@
   </div>
 </div>
 
+<!-- ══ OPEN QUESTION ══════════════════════════════════════ -->
+<div id="screen-open" class="screen">
+  <div class="container">
+    <div class="domain-label">About you, for your magazine</div>
+    <p id="o-counter" class="q-counter"></p>
+    <p id="o-text" class="q-text"></p>
+    <p id="o-hint" class="open-hint"></p>
+    <textarea id="o-answer" class="open-answer" oninput="saveOpen()"></textarea>
+    <p id="o-count" class="open-count"></p>
+    <p id="o-error" class="form-error"></p>
+    <div class="q-nav">
+      <button class="btn btn-primary" id="o-next" onclick="nextOpen()">Next &rarr;</button>
+      <button class="btn btn-secondary" onclick="prevOpen()">&#8592; Back</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══ RESULTS ════════════════════════════════════════════ -->
 <div id="screen-results" class="screen">
   <div class="container">
 
-    <!-- SCREEN-ONLY: full scrollable report ── -->
     <div class="screen-only">
       <div class="results-header">
         <h2>Your Readiness Report</h2>
@@ -363,100 +481,113 @@
         </div>
       </div>
 
-      <div class="section-heading">Domain Breakdown</div>
+      <div class="send-box">
+        <div id="send-text"></div>
+        <div id="send-status" class="send-status"></div>
+      </div>
+
+      <div class="section-heading">Areas</div>
       <div id="domain-breakdown-screen"></div>
 
-      <div class="section-heading">Your Action Plan</div>
-      <p style="font-size:0.845rem;color:var(--mid);margin-bottom:18px;">Every question, your rating, and the specific next step for where you are right now.</p>
+      <div class="section-heading">Your three steps for this week</div>
+      <div id="steps-screen"></div>
+
+      <div class="section-heading">Every question, with a next step</div>
+      <p style="font-size:0.845rem;color:var(--mid);margin-bottom:18px;">Your rating for each question, and the next step for where you are now.</p>
       <div id="report-detail-screen"></div>
 
-      <div class="section-heading">Resource Toolkit</div>
-      <p class="toolkit-intro">Free, authoritative resources organized by domain. Click any card to open it — or print this report to get scannable QR codes for every link.</p>
+      <div class="section-heading">About you</div>
+      <div id="about-screen"></div>
+
+      <div class="section-heading">Resources</div>
+      <p class="toolkit-intro">Free resources for each area, checked in December 2026. Click a card to open it. The PDF version gives you a QR code for each one.</p>
       <div id="toolkit-screen"></div>
 
       <div class="section-heading">What to do with this</div>
       <ul class="action-list">
-        <li>Download your report (use the button below) and save it.</li>
-        <li>Pick three questions where your rating is 2 or below.</li>
-        <li>Copy the "this week" advice for those three into your phone or planner.</li>
-        <li>Bring your three priorities to the Week 2 discussion.</li>
-        <li>We will re-take this survey in Week 12. Plan to be unrecognizable.</li>
+        <li>Save your report as a PDF with the button below.</li>
+        <li>Find your lowest area and write one promise for it on your half sheet.</li>
+        <li>Put this week's three steps in your phone or your planner.</li>
+        <li>Bring your report to class in week 2.</li>
+        <li>We take this audit again in week 15, and you compare the two reports.</li>
       </ul>
       <p style="font-size:0.75rem;color:var(--light);margin-top:14px;font-style:italic;">
-        A high score does not mean you are ready. A low score does not mean you are behind. The score is a map, not a verdict.
+        The score shows where you are starting. It says nothing about how good a musician you are.
       </p>
 
       <div class="results-actions">
-        <button class="btn btn-dark" onclick="window.print()">Download / Print PDF</button>
+        <button class="btn btn-dark" onclick="window.print()">Save or print as PDF</button>
+        <button class="btn btn-secondary" onclick="editAnswers()">Change my answers</button>
         <button class="btn btn-secondary" onclick="restartSurvey()">Start over</button>
       </div>
-      <p class="footer-attr">Prof. Kramer Gibson &nbsp;&middot;&nbsp; Berklee College of Music</p>
+      <p class="footer-attr">Assistant Professor Kramer Gibson &nbsp;&middot;&nbsp; Berklee College of Music &nbsp;&middot;&nbsp; Liberal Arts and Sciences Dept. &nbsp;&middot;&nbsp; 雾山眺</p>
     </div>
 
-    <!-- PRINT-ONLY: 2-page condensed version ── -->
-    <div class="print-only" id="print-section">
-      <!-- built by JS -->
-    </div>
-
+    <div class="print-only" id="print-section"></div>
   </div>
 </div>
 
 <script>
 /* ── CONFIG ─────────────────────────────────────────────── */
-const CONFIG = {
-  gasEndpoint: '' // paste your Google Apps Script doPost URL here
-};
+// The Google Apps Script web app that writes each submission to Kramer's Sheet.
+// Set with: bash set_endpoint.sh <web app URL>   (empty = students save the PDF and upload it instead)
+const CONFIG = { endpoint: '' };
+const STORE_KEY = 'lhum400-audit-spring-2027';
 
-/* ── TOOLKIT DATA (researched by Pax) ───────────────────── */
+/* ── RESOURCES (links checked 2026-12-11) ───────────────── */
 const TOOLKIT = [
   {
     domain: 'A', name: 'Digital Presence and Portfolio',
     links: [
-      { label: 'Bandzoogle',            url: 'https://bandzoogle.com/',                                      desc: 'The leading website builder made for musicians, with commission-free merch, mailing list tools, and a built-in EPK builder (30-day free trial, no credit card required).' },
-      { label: 'Sonicbids EPK',         url: 'https://www.sonicbids.com/',                                  desc: 'Industry-standard electronic press kit platform where musicians can create a free EPK, add audio, video, and photos, and share it with venues, labels, and media.' },
-      { label: 'Bandcamp',              url: 'https://bandcamp.com/',                                        desc: 'Free platform for independent musicians to upload, sell, and stream music directly to fans with no upfront cost and an artist-favorable revenue split.' },
-      { label: 'SoundCloud for Artists', url: 'https://artists.soundcloud.com/',                             desc: 'SoundCloud\'s artist dashboard for uploading and sharing music, tracking plays and audience data, and accessing distribution options.' }
+      { label: 'Build Your Band\'s Website (LHUM400)', url: 'https://kramermusician.github.io/lhum400/band-website/', desc: 'The course guide to a free, public website that you own. Start here before you pay for a website builder.' },
+      { label: 'Bandcamp',               url: 'https://bandcamp.com/',                 desc: 'Sell and stream your music straight to fans. It is free to start, and Bandcamp takes a share of each sale.' },
+      { label: 'Spotify for Artists',    url: 'https://artists.spotify.com/',          desc: 'Once your music is on Spotify, claim your artist profile, add a photo and a bio, and see who listens.' },
+      { label: 'Apple Music for Artists', url: 'https://artists.apple.com/',           desc: 'Claim your profile on Apple Music and see listening numbers for your songs.' }
     ]
   },
   {
     domain: 'B', name: 'Financial Foundation',
     links: [
-      { label: 'Wave Accounting',       url: 'https://www.waveapps.com/',                                   desc: 'Free accounting and invoicing software for freelancers, with unlimited invoices, expense tracking, and basic financial reporting at no cost.' },
-      { label: 'IRS Self-Employed Tax Center', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center', desc: 'The IRS\'s official resource hub for self-employed individuals covering filing requirements, quarterly payments, deductions, and self-employment tax.' },
-      { label: 'IRS Form 1040-ES',      url: 'https://www.irs.gov/forms-pubs/about-form-1040-es',          desc: 'The official IRS page for Form 1040-ES, used by freelancers and self-employed musicians to calculate and submit quarterly estimated tax payments.' },
-      { label: 'Ally High-Yield Savings', url: 'https://www.ally.com/bank/online-savings-account/',        desc: 'A free online high-yield savings account with no minimum balance or monthly fees, useful for setting aside money for taxes and income fluctuations.' }
+      { label: 'IRS Self-Employed Tax Center', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center', desc: 'The IRS guide for people who work for themselves: who has to file, quarterly payments, and self-employment tax.' },
+      { label: 'IRS Form 1040-ES',       url: 'https://www.irs.gov/forms-pubs/about-form-1040-es', desc: 'The form for paying estimated tax four times a year, when no employer takes tax out of your pay.' },
+      { label: 'CFPB Spending Tracker',  url: 'https://files.consumerfinance.gov/f/documents/cfpb_spending-tracker_tool_2021-08.pdf', desc: 'A free one-page tracker from the Consumer Financial Protection Bureau. Use it for one week before you write a budget.' },
+      { label: 'Freelancers Union: Getting Paid', url: 'https://freelancersunion.org/the-freelancers-guide-to-getting-paid-on-time/', desc: 'A short guide to getting paid on time: a contract first, part of the fee up front, and what to do about late payments.' }
     ]
   },
   {
     domain: 'C', name: 'Career Network and Communication',
     links: [
-      { label: 'Join ASCAP',            url: 'https://www.ascap.com/music-creators',                        desc: 'ASCAP is a performing rights organization where songwriters and composers register to collect public performance royalties when their music is played or broadcast.' },
-      { label: 'Join BMI',              url: 'https://www.bmi.com/join/',                                    desc: 'BMI is a free-to-join performing rights organization for songwriters and composers that collects and distributes public performance royalties at no cost to creators.' },
-      { label: 'SoundExchange',         url: 'https://www.soundexchange.com/register/',                     desc: 'The nonprofit that collects and distributes digital performance royalties from services like Pandora and SiriusXM, free to register and claim your recordings.' },
-      { label: 'Songtrust Split Sheet', url: 'https://www.songtrust.com/en/split-sheet-download',           desc: 'A free, downloadable split sheet template that documents each collaborator\'s songwriting ownership percentage for any co-written track.' }
+      { label: 'Berklee Mentor Network', url: 'https://www.berklee.edu/life-berklee/student-services-and-support/career-center/mentor-network', desc: 'The Career Center pairs students near graduation with alumni mentors. Check the page for this year\'s dates.' },
+      { label: 'Berklee Connect',        url: 'https://www.berklee.edu/life-berklee/student-services-and-support/career-center/build-your-network/berklee-connect', desc: 'Berklee\'s student and alumni directory. Claim your profile and search for alumni in the city and the field you want.' },
+      { label: 'LHUM400 Resume Builder', url: 'https://kramermusician.github.io/lhum400/resume-builder.html', desc: 'The course resume builder. Build a one-page music resume and save it as a PDF.' },
+      { label: 'ASCAP',                  url: 'https://www.ascap.com/music-creators',  desc: 'A performing rights organization (PRO) that collects royalties when your songs are played in public, and it is free to join as a writer.' },
+      { label: 'BMI',                    url: 'https://www.bmi.com/join',              desc: 'Another PRO, also free to join as a songwriter. You can belong to only one PRO at a time.' },
+      { label: 'The MLC',                url: 'https://www.themlc.com/',               desc: 'Collects mechanical royalties from U.S. streaming services and pays songwriters who sign up. Free for songwriters who handle their own publishing.' },
+      { label: 'Songtrust Split Sheet',  url: 'https://www.songtrust.com/en/split-sheet-download', desc: 'A free template that records who owns what share of a song. Fill it in at the session, before anyone leaves.' }
     ]
   },
   {
     domain: 'D', name: 'Graduation and Life Logistics',
     links: [
-      { label: 'HealthCare.gov',        url: 'https://www.healthcare.gov/',                                 desc: 'The federal marketplace for health insurance, where freelance musicians can compare and enroll in ACA plans, often with income-based subsidies that reduce monthly premiums.' },
-      { label: 'Young Adults and ACA',  url: 'https://www.healthcare.gov/young-adults/',                    desc: 'HealthCare.gov\'s guide to coverage options for adults under 30, including staying on a parent\'s plan, Marketplace plans, Medicaid, and catastrophic coverage.' },
-      { label: 'NerdWallet Cost-of-Living', url: 'https://www.nerdwallet.com/cost-of-living-calculator',   desc: 'A free calculator that compares housing, food, transportation, and other expenses between cities to help musicians plan a post-graduation relocation.' },
-      { label: 'Numbeo City Comparison', url: 'https://www.numbeo.com/cost-of-living/comparison.jsp',      desc: 'A crowdsourced global database that lets you compare detailed cost-of-living figures between two cities, including rent, groceries, and local prices.' }
+      { label: 'Berklee Student Success Advising', url: 'https://www.berklee.edu/life-berklee/student-services-and-support/student-success-advising', desc: 'Every undergraduate has a success advisor. Book a meeting to check what you still need to graduate.' },
+      { label: 'Berklee International Student Services', url: 'https://www.berklee.edu/life-berklee/student-services-and-support/international-student-services', desc: 'For students on a visa: work rules, OPT after graduation, and travel. Ask them about OPT before your last semester starts.' },
+      { label: 'HealthCare.gov: Young Adults', url: 'https://www.healthcare.gov/young-adults/', desc: 'Your health insurance options under 30: a parent\'s plan, Marketplace plans, Medicaid, and catastrophic plans.' },
+      { label: 'Artists Health Insurance Resource Center', url: 'https://entertainmentcommunity.org/services-and-programs/artists-health-insurance-resource-center', desc: 'Health insurance help for people who work in the arts and entertainment, freelancers included, from the Entertainment Community Fund.' },
+      { label: 'MIT Living Wage Calculator', url: 'https://livingwage.mit.edu/', desc: 'What it costs to live in any U.S. county or metro area. Use it to compare the cities on your list.' },
+      { label: 'MusiCares',              url: 'https://www.musicares.org/',            desc: 'Help for people who work in music when health, money, or a crisis gets hard.' }
     ]
   },
   {
     domain: 'E', name: 'Professional Habits and Resilience',
     links: [
-      { label: 'Band Pencil Contract',  url: 'https://bandpencil.com/article/event-contract',               desc: 'A free, musician-specific live performance contract template available in Word, Pages, and PDF formats, covering booking terms, payment, and cancellation. No subscription required.' },
-      { label: 'LMM Contract Generator', url: 'https://www.lastminutemusicians.com/free-tools/contract-generator/', desc: 'A free online contract generator for musicians that creates a ready-to-use performance agreement by filling out a simple form, with no account or subscription required.' },
-      { label: 'Todoist',               url: 'https://todoist.com/',                                        desc: 'A free task management app with natural-language input, project organization, and cross-platform sync to help musicians manage their professional workload.' },
-      { label: 'CNVC / NVC',            url: 'https://www.cnvc.org/learn/what-is-nvc',                      desc: 'The Center for Nonviolent Communication\'s introduction to NVC, a framework for clear and empathetic communication that helps musicians navigate professional relationships and conflict.' }
+      { label: 'Freelancers Union Contract Creator', url: 'https://freelancersunion.org/contract/', desc: 'Build a simple freelance contract in a few minutes: scope, rate, payment terms, and cancellation.' },
+      { label: 'Volunteer Lawyers for the Arts (Boston)', url: 'https://artsandbusinesscouncil.org/vla/', desc: 'Legal help for artists and musicians in Massachusetts, from the Arts & Business Council of Greater Boston.' },
+      { label: 'Berklee Counseling Services', url: 'https://www.berklee.edu/life-berklee/student-services-and-support/health-and-wellness/counseling-services', desc: 'Counseling for Berklee students. Use it when a bad week turns into a bad month.' },
+      { label: 'What Is Nonviolent Communication?', url: 'https://www.cnvc.org/learn/what-is-nvc', desc: 'A short introduction to Nonviolent Communication, a way to talk through a conflict clearly.' }
     ]
   }
 ];
 
-/* ── QUESTIONS ──────────────────────────────────────────── */
 const DOMAINS = [
   { id: 'A', name: 'Digital Presence and Portfolio' },
   { id: 'B', name: 'Financial Foundation' },
@@ -465,65 +596,78 @@ const DOMAINS = [
   { id: 'E', name: 'Professional Habits and Resilience' }
 ];
 
+/* The same 20 questions as Summer 2026, so the two semesters compare. Next steps rewritten for Spring 2027. */
 const QUESTIONS = [
   { domain:'A', text:'Do you have a website that shows your work as a musician or music professional?',
-    feedback:{ 1:'No website yet. This week: claim a domain (yourname.com) and pick a host — Squarespace, Bandzoogle, Wix, or GitHub Pages. Spend one hour. That is enough to start.', 2:'You have thought about it. This week: write a one-page outline on paper — Home, About, Music, Contact. The outline unlocks the build.', 3:'A site exists but is outdated or thin. This week: update the About page and replace any media older than two years. Stale sites read as inactive careers.', 4:'Working site with current music and contact info. This month: add one press quote, one upcoming date, and a clear booking email. Move from "exists" to "books gigs."', 5:'Polished, current, and used by others. This month: review analytics. Where is traffic coming from? Are you converting visitors into bookings or list signups?' }},
+    feedback:{ 1:'No website yet. This week, spend one hour on the first step of the LHUM400 website guide.', 2:'You have thought about it. This week, plan the four pages on paper: Home, About, Music, and Contact.', 3:'Your site exists, but it is thin or old. This week, rewrite the About page and replace any media older than two years.', 4:'Your site is current. This month, add one press quote, one upcoming date, and a clear booking email.', 5:'Your site is polished and people use it. This month, check your site statistics and find out where your visitors come from.' }},
   { domain:'A', text:'Do you have current, quality recordings of your performance available online?',
-    feedback:{ 1:'Nothing online. This week: record one piece on your phone, mix it on free software (Reaper trial, GarageBand, BandLab), and upload it. A real recording in the world beats a perfect one in your head.', 2:'You have rough recordings but have not posted them. This week: pick one and post it. Done is better than perfect at this stage.', 3:'Some recordings online but quality is uneven. This month: identify the strongest one and pin it to the top of every profile. Visitors only watch the first thing.', 4:'A few solid recordings represent you well. This month: budget for one professionally produced track or live video before graduation.', 5:'Multiple polished recordings, regularly updated. This semester: plan your next release cadence. Audiences forget you in 90 days of silence.' }},
+    feedback:{ 1:'Nothing is online yet. This week, record one piece on your phone, clean it up in free software such as GarageBand or BandLab, and post it.', 2:'You have rough recordings that you have not posted. This week, pick the best one and post it.', 3:'Some recordings are online, but the quality varies. This week, put your strongest recording at the top of every profile, because most visitors play only the first one.', 4:'A few strong recordings show your work well. This month, plan one professionally recorded track or live video before you graduate.', 5:'You have several polished recordings. This semester, write a release plan with a date for your next piece.' }},
   { domain:'A', text:'Do you have an active professional social media presence for your music or your craft?',
-    feedback:{ 1:'Personal accounts only, no professional brand. This week: open one professional account (Instagram or TikTok), set it to public, and write a bio with three things: what you do, where you are, how to book you.', 2:'A professional account exists but is dormant. This week: post one piece of content. A short clip, a behind-the-scenes shot, a lesson. Break the silence.', 3:'You post occasionally without a plan. This month: pick one weekly day and time to post. Consistency beats virality for working musicians.', 4:'Regular posting and a clear voice. This month: study three accounts in your niche that are larger than yours. Copy the format, not the content.', 5:'Strong, growing, on-brand presence. This semester: build a list off the platform — email, SMS, or Patreon. You do not own your followers. You own your list.' }},
+    feedback:{ 1:'You have personal accounts only. This week, open one public account for your music and write a bio that says what you do, where you are, and how to book you.', 2:'Your music account exists, but it is quiet. This week, post one short clip, one rehearsal photo, or one short lesson.', 3:'You post now and then, without a plan. This month, choose one day and time each week to post, and keep it for four weeks.', 4:'You post regularly and your voice is clear. This month, study three accounts in your field that are bigger than yours, and write down the format each one uses.', 5:'Your presence is strong and growing. This semester, start an email list, because a platform can change its rules at any time and your list stays with you.' }},
   { domain:'A', text:'Do you have a press kit or EPK (electronic press kit) ready to send when someone asks?',
-    feedback:{ 1:'Nothing assembled. This week: open a Google Doc and dump your bio, three best photos, two best recordings, and one press quote. That is a v1 EPK.', 2:'Pieces exist but not in one place. This week: combine them. A single shareable link is the entire job.', 3:'An EPK exists but is dated. This month: refresh the bio and replace the oldest two assets. Bios over a year old hurt you.', 4:'Current EPK that you have actually sent. This month: get a peer to react to it. Ask: "Would you book this person from this alone?" Adjust based on the answer.', 5:'Professional EPK landing page, regularly updated. This semester: A/B test two versions for response rates. Treat it like marketing copy.' }},
+    feedback:{ 1:'You have no press kit yet. This week, make a first EPK: put your bio, three photos, two recordings, and one quote in a single document.', 2:'The pieces exist in different places. This week, put them behind one link you can send.', 3:'Your EPK exists, but it is old. This month, update the bio and replace the two oldest items.', 4:'You have a current EPK and you have sent it. This month, ask a classmate if they would book you from the EPK alone, and change it based on the answer.', 5:'Your EPK is a professional page that you keep current. This semester, ask two bookers what they look at first, and move that to the top.' }},
   { domain:'B', text:'Do you have a budget for your personal expenses?',
-    feedback:{ 1:'No budget. This week: download your last 30 days of bank statements and categorize spending into Rent, Food, Transport, Subscriptions, Music, Fun. Awareness comes before control.', 2:'A rough mental budget but nothing written. This week: put the categories above into a Google Sheet with monthly totals. Twenty minutes of work.', 3:'A written budget you do not consistently follow. This week: pick one category to track daily for the rest of the month. Build the habit on one front.', 4:'A real budget you check monthly. This month: add a "future you" line — retirement, emergency fund, and a yearly gear or training expense.', 5:'Detailed budget with savings, taxes, and goals built in. This month: stress-test it. What happens if income drops 50 percent for two months?' }},
+    feedback:{ 1:'You do not have a budget yet. This week, look at the last 30 days of your bank account and sort the spending into six groups: rent, food, transport, subscriptions, music, and fun.', 2:'You keep a budget in your head. This week, spend about twenty minutes putting those six groups in a spreadsheet with a monthly total for each.', 3:'You have a written budget, but you do not follow it. This week, track one group every day until the end of the month.', 4:'You check a real budget every month. This month, add lines for savings, an emergency fund, and a yearly cost for gear or lessons.', 5:'Your budget includes savings, taxes, and goals. This month, test it: write down what you would cut if your income fell by half for two months.' }},
   { domain:'B', text:'Do you have a clear plan for how much to charge clients (lessons, sessions, gigs, production work)?',
-    feedback:{ 1:'You charge whatever feels okay in the moment. This week: write down what you have charged for your last five paid gigs or lessons. Patterns will surface.', 2:'A vague range, no real logic. This week: research three peers and three pros in your city. Anchor your numbers to data, not feelings.', 3:'A baseline rate, but you discount easily. This week: write one sentence you can say out loud when someone asks for a discount.', 4:'Clear rates for your services, applied consistently. This month: identify your "premium" tier. What would you charge a client who needs it tomorrow?', 5:'Tiered pricing with terms, deposits, and a written policy. This month: review your rates against your time-per-job. You may be underselling.' }},
+    feedback:{ 1:'You charge what feels okay in the moment. This week, write down what you charged for your last five paid jobs and look for a pattern.', 2:'You have a rough range. This week, find out what three classmates and three working professionals in your city charge for the same work.', 3:'You have a base rate, but you give discounts easily. This week, write one sentence you can say out loud when someone asks for a lower price.', 4:'Your rates are clear and you use them every time. This month, decide what you would charge a client who needs the work tomorrow.', 5:'You have price levels, a deposit, and a written policy. This month, compare each rate with the hours the job really takes.' }},
   { domain:'B', text:'Do you understand the basics of self-employment taxes: quarterly estimated payments, 1099 vs W-2, what you can deduct?',
-    feedback:{ 1:'None of those terms mean anything yet. This week: read the IRS Schedule C overview (one page) and skim one YouTube video on quarterly estimated taxes.', 2:'You have heard the terms but never engaged. This week: open a separate bank account for self-employment income. Not commingling money is the single biggest tax-time win.', 3:'You file taxes but do not plan for them. This month: set up an auto-transfer of 25 to 30 percent of every gig payment into a tax savings account.', 4:'You file Schedule C and track deductions. This month: list five deductible categories you might be missing — home office, gear depreciation, mileage, professional development, software.', 5:'You work with a CPA, pay quarterly, and plan ahead. This year: ask your CPA about an S-Corp or LLC election once revenue passes a threshold.' }},
+    feedback:{ 1:'These terms are new to you. This week, read the IRS Self-Employed Tax Center page in the resources below.', 2:'You know the words, but you have not used them yet. This week, open a separate bank account for your music income, so business money and personal money stay apart.', 3:'You file taxes, but you do not plan for them. This month, move 25 to 30 percent of every gig payment into a separate account for taxes.', 4:'You file a Schedule C and you track deductions. This month, check five categories you may be missing: home studio, gear, mileage, lessons and training, and software.', 5:'You pay quarterly and you work with a tax professional. This year, ask them at what income an LLC would make sense for you.' }},
   { domain:'B', text:'Do you have a backup income plan if music work does not cover your expenses?',
-    feedback:{ 1:'No backup. This week: list three jobs you could pick up within two weeks (food service, retail, teaching, audio rental). Knowing the option calms the fear.', 2:'You have a vague idea. This week: identify which of those three has the highest hourly rate and flexible scheduling. That is your first-call fallback.', 3:'A part-time job or hustle exists but you resent it. This week: reframe it. The backup gig is what protects your music from desperation pricing.', 4:'A diversified income mix. This month: calculate what percent of income is music vs adjacent. Most working musicians sit at 30 to 60 percent music — that is normal.', 5:'Multiple income streams, deliberately balanced. This semester: stress-test the mix. If one stream dies, can you survive 90 days?' }},
+    feedback:{ 1:'You do not have a backup plan. This week, list three jobs you could start within two weeks, such as teaching, retail, food service, or audio rental.', 2:'You have a rough idea. This week, find out which of those three jobs pays the most per hour and has flexible hours.', 3:'You have a side job, but you resent it. This week, write down what it pays for. A steady side income lets you say no to underpaid music work.', 4:'Your income comes from several places. This month, work out what percent of your income comes from music and what percent comes from other work.', 5:'You have several income streams on purpose. This semester, test the mix: if one stream stopped, could you pay your bills for 90 days?' }},
   { domain:'C', text:'Do you have a network of mentors you can ask for advice?',
-    feedback:{ 1:'No mentors yet. This week: name three people whose careers you respect. They do not need to know you yet. The list is the first step.', 2:'One person you sometimes ask. This week: send them a specific question. Mentorship is built one ask at a time.', 3:'A few people you talk to occasionally. This month: schedule a recurring quarterly check-in with at least one of them. Predictable contact beats random contact.', 4:'Real mentor relationships across multiple domains. This month: introduce two of your mentors to each other if it makes sense.', 5:'Active mentor network and you are mentoring others. This semester: write down what you have learned in the last year that you can teach.' }},
-  { domain:'C', text:'Do you have an active peer or collaborator network — people you actually make music or business with?',
-    feedback:{ 1:'Mostly working alone. This week: text three classmates you have not collaborated with and propose one small thing: a song, a session, a co-write, a duo set.', 2:'A few collaborators but irregular. This week: schedule one collab session in the next two weeks. Specific date or it will not happen.', 3:'A working circle but mostly the same three people. This month: introduce yourself to one person outside your immediate circle. Networks calcify fast.', 4:'A wide and active collaborator network. This month: identify one collaborator who could become a business partner — shared booking, shared list, shared release.', 5:'A reliable creative ecosystem around you. This semester: document who does what. A team without role clarity dissolves when the first conflict hits.' }},
+    feedback:{ 1:'You do not have mentors yet. This week, write down three people whose careers you respect. They do not need to know you yet.', 2:'You have one person you sometimes ask, so send them one specific question this week.', 3:'You talk to a few people now and then. This month, set up a check-in every three months with at least one of them.', 4:'You have real mentors in more than one area. This month, introduce two of them to each other if it would help them both.', 5:'You have mentors and you also mentor others. This semester, write down three things you learned this year that you could teach someone.' }},
+  { domain:'C', text:'Do you have an active peer or collaborator network: people you actually make music or business with?',
+    feedback:{ 1:'You mostly work alone. This week, text three classmates you have not worked with and suggest one small project: a song, a session, a co-write, or a duo set.', 2:'You have a few collaborators, but you work together only now and then. This week, put one session on the calendar with a date and a time.', 3:'You work with a steady circle, mostly the same few people. This month, introduce yourself to one person outside that circle.', 4:'Your network is wide and active. This month, find one collaborator who could become a business partner, for example for shared booking or a shared release.', 5:'You have a reliable team around you. This semester, write down who does what, so everyone knows their role before the first problem comes up.' }},
   { domain:'C', text:'Do you have a resume tailored to the music industry roles you might apply for?',
-    feedback:{ 1:'No resume at all, or only a non-music one. This week: open the LHUM400 resume template, paste your last three roles, and stop. v1 is enough this week.', 2:'A generic resume that does not target music work. This week: rewrite the top section as a music-industry summary. The first six lines decide whether the reader keeps reading.', 3:'A music resume that is dated. This month: add or update one gig, one teaching engagement, and one technical skill. Hiring managers scan for recency.', 4:'A polished, current music resume. This month: build a second variant for a different role (teaching vs production vs admin). One resume for every job is a tell.', 5:'Multiple targeted variants, a portfolio link, and references lined up. This semester: have a peer read it cold and tell you what they think the job is.' }},
+    feedback:{ 1:'You have no resume, or only one for work outside music. This week, open the LHUM400 resume builder, add your last three roles, and stop there.', 2:'Your resume is general and does not aim at music work. This week, rewrite the top section as a short music summary, because readers decide in the first few lines.', 3:'Your music resume is out of date. This month, add one recent gig, one teaching job, and one technical skill.', 4:'Your music resume is current and clean. This month, make a second version for a different kind of job, such as teaching, production, or arts administration.', 5:'You have several versions, a portfolio link, and references. This semester, ask a classmate to read it cold and tell you what job they think it is for.' }},
   { domain:'C', text:'Do you understand how music rights, royalties, splits, and Performing Rights Organizations (ASCAP, BMI, SESAC) work for your own original work?',
-    feedback:{ 1:'These terms are fog. This week: pick one — ASCAP — and read its "What is a PRO?" page. One concept this week is plenty.', 2:'You know the words but not what to do. This week: if you write or co-write music, register one song with a PRO. Free for ASCAP, no excuse not to.', 3:'Registered with a PRO but you never collect mechanical or sync royalties. This month: open a free DistroKid or TuneCore Publishing account, or research SoundExchange for streaming rights.', 4:'You understand publishing splits and write split sheets before sessions. This month: audit your last three collabs. Document missing splits now while everyone still remembers.', 5:'You actively manage publishing, sync registrations, and split documentation. Research whether a publishing administration deal (Songtrust, Sentric) is worth the percentage for your catalog.' }},
+    feedback:{ 1:'These terms are new to you. This week, read the page where ASCAP or BMI explains what a performing rights organization (PRO) does.', 2:'You know the words, but not the next step. This week, if you write music, join ASCAP or BMI, which are free for songwriters, and register one song.', 3:'You belong to a PRO, but you do not collect other royalties yet. This month, read about The MLC for streaming royalties on your songs and SoundExchange for recordings you play on.', 4:'You understand splits and you use split sheets. This month, check your last three co-writes and fill in any split sheet that is missing.', 5:'You manage your publishing and your split sheets. This semester, find out what a publishing administrator does and what share it takes, and decide if it is worth it for your catalog.' }},
   { domain:'D', text:'Do you have a clear plan to complete the requirements to graduate from Berklee?',
-    feedback:{ 1:'You are not sure what is left. This week: book a meeting with your academic advisor. The conversation is short. The relief is huge.', 2:'You have a vague sense of remaining credits. This week: pull up your DegreeWorks audit and list every remaining requirement on one page. See the whole thing.', 3:'You know what is left, but the path has scheduling risk. This month: map the next two semesters\' required courses against when each is offered. Some run once a year.', 4:'Clear graduation roadmap, on track. This month: identify one elective that doubles as career investment — a business, tech, or arranging course. Use elective slots strategically.', 5:'On track with a capstone strategy in place. This semester: plan your senior recital or capstone as a portfolio asset. Future you will use the footage for years.' }},
+    feedback:{ 1:'You are not sure what is left. This week, book a meeting with your success advisor.', 2:'You have a rough sense of your remaining credits. This week, open your degree audit and list every requirement that is left on one page.', 3:'You know what is left, but the timing is risky. This month, check when each required course runs, because some run only once a year.', 4:'Your plan is clear and on track. This month, choose one elective that also helps your career, such as a business, technology, or arranging course.', 5:'You are on track and you have a plan for your final project. This semester, plan to film your recital or final project so you can use it in your portfolio.' }},
   { domain:'D', text:'Do you have an idea of where you want to live after Berklee, and have you started planning for that move?',
-    feedback:{ 1:'No idea at all. This week: list three cities and one criterion you care about for each (cost of living, music scene, family, climate). Constraints make decisions possible.', 2:'A city in mind but no research. This week: look up rent prices in two neighborhoods and one music venue you would want to play. Make the city real, not theoretical.', 3:'A target city, vague plan. This month: identify one contact (alumni, family, friend) already in that city. The first contact is the hardest. After that, everything compounds.', 4:'Target city, contacts, rough timeline. This month: visit if possible. One weekend in the city reveals more than a year of online research.', 5:'City chosen, contacts in place, housing leads, financial cushion mapped. This semester: build a 90-day post-move plan. Inertia is the enemy of the move.' }},
+    feedback:{ 1:'You do not know yet. This week, list three cities and one thing you care about in each, such as cost, music scene, family, or weather.', 2:'You have a city in mind, but you have not looked into it. This week, look up rent in two neighborhoods and find one venue you would want to play.', 3:'You have a target city and a loose plan. This month, find one person who already lives there, such as an alum, a relative, or a friend.', 4:'You have a city, contacts, and a rough timeline. This month, visit for a weekend if you can, because a short visit tells you a lot.', 5:'Your city, contacts, housing ideas, and savings are in place. This semester, write a plan for your first 90 days after the move.' }},
   { domain:'D', text:'Do you have a plan for health insurance after you leave your parents\' plan or Berklee\'s?',
-    feedback:{ 1:'No idea what happens. This week: confirm when your current coverage ends. The date drives every other decision.', 2:'You know it ends but not what comes next. This week: visit healthcare.gov and check your state\'s marketplace open enrollment dates.', 3:'You know the options but have not chosen. This month: compare three plans by total cost (premium + deductible + typical use), not premium alone.', 4:'Plan chosen or selected through work. This month: confirm your prescriptions, doctors, and any specialist visits are in-network. Switching mid-year is expensive.', 5:'Full coverage including dental, vision, and a planned HSA or FSA. This year: max your HSA contribution if eligible. It is the most tax-advantaged account that exists.' }},
+    feedback:{ 1:'You do not know what happens to your coverage. This week, find out the date your current coverage ends.', 2:'You know when it ends, but not what comes next. This week, read the HealthCare.gov page for young adults and the Artists Health Insurance Resource Center in the resources below.', 3:'You know your options, but you have not chosen. This month, compare three plans by total yearly cost: the monthly price, the deductible, and the care you usually use.', 4:'You have chosen a plan, or you get one through work. This month, check that your doctors and prescriptions are in the plan\'s network.', 5:'You have full coverage, including dental and vision. This year, ask whether you qualify for a health savings account (HSA) and how it works.' }},
   { domain:'D', text:'Do you have an emergency fund (3 months of basic living expenses) saved?',
-    feedback:{ 1:'No savings, often overdrafting. This week: open a separate high-yield savings account (Ally, Marcus, Wealthfront). The friction of transferring out is the feature.', 2:'Some savings, less than one month. This week: set up a small recurring auto-transfer — even $25 a week. Habit, not amount, is the work right now.', 3:'1 to 2 months saved. This month: increase the auto-transfer by 25 percent. Most musicians stall here because the goal feels far. Bridge it incrementally.', 4:'3 months saved. This month: do not touch it. Decide what counts as an "emergency" in writing now — car repair yes, new pedal no.', 5:'3 to 6 months saved, separate account, untouched. This year: start an investment account for anything past 6 months. Cash beyond your emergency fund loses to inflation.' }},
+    feedback:{ 1:'You do not have savings yet. This week, open a separate savings account at a bank or credit union, so the money is not in your everyday account.', 2:'You have less than one month saved. This week, set up a small automatic transfer, even $25 a week. Right now the habit matters more than the amount.', 3:'You have one to two months saved. This month, raise your automatic transfer by a quarter.', 4:'You have three months saved. This month, write down what counts as an emergency. For example, a car repair counts and a new pedal does not.', 5:'You have three to six months saved in a separate account. This year, learn how retirement accounts work, which the course\'s money unit covers.' }},
   { domain:'E', text:'Do you have a weekly schedule or time management system you actually use?',
-    feedback:{ 1:'No system — days happen to you. This week: pick one tool (paper planner, Google Calendar, Notion, a notebook). Just one. Tool-shopping is procrastination.', 2:'You use a calendar but not consistently. This week: block one recurring practice or work session and protect it for two weeks. Build evidence that the system works.', 3:'Calendar use is patchy. This month: do a weekly review every Sunday for the next four Sundays. 15 minutes. Look back, look forward.', 4:'Reliable weekly system. This month: add a quarterly review to your calendar. Weekly maintains, quarterly redirects.', 5:'Weekly and quarterly system, plus you track time against priorities. This semester: audit one week\'s actual time use. Most musicians find a 30 to 50 percent gap. That is the work.' }},
+    feedback:{ 1:'You do not use a system yet. This week, pick one tool, such as a paper planner, Google Calendar, or a notebook, and use only that one.', 2:'You use a calendar sometimes. This week, block one practice or work session and keep it for two weeks.', 3:'You use a calendar, but not every week. This month, do a 15-minute review every Sunday for four Sundays: look back at the week, then plan the next one.', 4:'Your weekly system works. This month, put a review every three months on your calendar to check your direction.', 5:'You plan every week and every three months, and you track your time. This semester, write down how you really spent one week and compare it with your plan.' }},
   { domain:'E', text:'Do you have a written agreement or contract template for gigs, lessons, or sessions?',
-    feedback:{ 1:'No contracts, all handshake. This week: write a one-paragraph email template covering rate, date, time, location, and cancellation policy. That is your v1 contract.', 2:'You use email confirmations but no formal terms. This week: add a deposit clause and a cancellation policy. Two sentences. They prevent a lot of pain.', 3:'A basic contract for some work but not all. This month: pick the highest-risk category (weddings, corporate gigs, long-term clients) and use a real contract there.', 4:'Solid contract templates for different job types. This month: have someone with legal experience read your most-used template. Free 30-minute consults exist.', 5:'Multiple templates, legal review, electronic signature workflow. This semester: review your last 6 months of jobs. Update templates from real cases, not from imagination.' }},
+    feedback:{ 1:'You work on a handshake. This week, write your first contract as an email template with your rate, the date, the time, the place, and what happens if someone cancels.', 2:'You confirm by email, but without formal terms. This week, add a deposit and a cancellation policy to that email.', 3:'You use a contract for some work, but not all. This month, use a real contract for your riskiest jobs, such as weddings, corporate gigs, or long-term students.', 4:'You have contract templates for different jobs. This month, ask someone with legal training to read the one you use most. Volunteer Lawyers for the Arts in Boston works with artists.', 5:'You have several templates, a legal review, and e-signatures. This semester, look at your jobs from the last six months and update your templates from what really happened.' }},
   { domain:'E', text:'Do you have a clear plan to keep developing as a musician and as a professional after Berklee?',
-    feedback:{ 1:'No plan — "keep playing" is not a plan. This week: name one specific skill you want to develop in the next 12 months. Specificity is the whole game.', 2:'A vague desire to keep improving. This week: pick one teacher, one book, or one course tied to that skill. Resource locked = path opened.', 3:'Some learning happening, unstructured. This month: design a 90-day learning plan with weekly time blocks and one mid-point check-in. Treat it like a course you registered for.', 4:'Active, structured continuing education. This month: budget for one professional development expense in the next 12 months — a workshop, a lesson series, a conference.', 5:'Ongoing structured growth, networked into a learning community. This year: pick a stretch goal that scares you. Skill plateaus need shock-loading.' }},
+    feedback:{ 1:'You do not have a plan yet. This week, name one skill you want to build in the next 12 months.', 2:'You want to keep improving, but you have no plan. This week, choose one teacher, one book, or one course for that skill.', 3:'You are learning, but without a structure. This month, write a 90-day learning plan with a weekly time slot and one check-in halfway.', 4:'You have a steady plan for learning. This month, set aside money for one workshop, lesson series, or conference in the next 12 months.', 5:'You keep growing, and you learn with a community. This year, pick one goal that scares you a little and give it a date.' }},
   { domain:'E', text:'Do you have a strategy for setting boundaries and resolving conflict with clients, bandmates, and collaborators?',
-    feedback:{ 1:'You avoid conflict, which usually makes it worse. This week: identify one current low-stakes conflict you have been avoiding. Plan one sentence you will say this week.', 2:'You handle conflict reactively, often poorly. This week: read one short article on "I-statements" and "Nonviolent Communication." Vocabulary first, practice second.', 3:'You can have hard conversations but they cost you. This month: notice your default response under stress (people-please, withdraw, fight). Naming your pattern reduces its grip.', 4:'Reliable communication under pressure. This month: review one past conflict that resolved well and one that did not. The pattern is more useful than the incidents.', 5:'You set expectations early, address problems quickly, and recover relationships. This semester: mentor a peer through one of their conflicts. Teaching the skill is how you keep it.' }}
+    feedback:{ 1:'You avoid conflict, and that usually makes it bigger. This week, pick one small problem you have been avoiding and plan one sentence you will say about it.', 2:'You react to conflict in the moment, and it often goes badly. This week, read the short Nonviolent Communication page in the resources below.', 3:'You can have hard conversations, but they cost you a lot. This month, notice what you do under stress: give in, pull away, or push back.', 4:'You communicate well under pressure. This month, compare one conflict that ended well with one that did not, and write down what was different.', 5:'You set expectations early and fix problems fast. This semester, help a classmate plan one hard conversation.' }}
 ];
 
+/* Four written questions for Momentum. The ids match readiness-audit-question-ids.json. */
+const OPEN_QUESTIONS = [
+  { id:'interests',  text:'What could you talk about for an hour without getting bored?',
+    hint:'Name specific things: artists, genres, tools, scenes, ideas. Things outside music count too.' },
+  { id:'background', text:'Where do you come from, in music and in life?',
+    hint:'Tell me where you grew up, what music was around you, and what brought you to Berklee.' },
+  { id:'five_years', text:'Picture a normal weekday five years after Berklee. What work are you doing?',
+    hint:'Say what you do, who pays you, and which city you are in. If you are not sure yet, describe two possible weekdays.' },
+  { id:'magazine_questions', text:'What do you want your magazine to explain to you?',
+    hint:'Write two or three questions about your career that nobody has answered for you yet. In week 2 you pick one topic from your magazine, research it, and teach it to a classmate.' }
+];
+const OPEN_MIN = 40; // characters: about one real sentence
+
 const CANNED = {
-  1: "Noted. Starting from zero is the most honest place to begin — and exactly what this course is designed for.",
-  2: "That's a fair read. The gap between thinking and acting is real, and naming it is already useful.",
-  3: "You've got something in motion. Partial counts — this is a foundation to build from.",
-  4: "Solid. That's a real working foundation. The goal from here is to sharpen and stress-test it.",
-  5: "That's a genuine asset. The question now is how actively you're using it."
+  1: 'Noted. Starting from zero is an honest place to begin, and this course is built for it.',
+  2: 'Fair. You have thought about it, and the next step is one action.',
+  3: 'You have something started, and a partial version is something to build on.',
+  4: 'Good. You have a working version, and this semester you test it and improve it.',
+  5: 'That is a real asset. The question now is how often you use it.'
 };
 
 const SCORE_BANDS = [
-  { min:80, max:100, label:'Launch-ready',      desc:'You have built real infrastructure. Use this course to sharpen and stress-test it.' },
-  { min:60, max:79,  label:'Building momentum', desc:'Many pieces are in motion. Use this course to close the highest-impact gaps.' },
-  { min:40, max:59,  label:'Foundational gaps', desc:'Several major domains are unbuilt. Use this course to pick two and make real progress.' },
-  { min:20, max:39,  label:'Early stage',        desc:'This is normal for many students. The course exists precisely for this. Pick one domain and start.' },
-  { min:0,  max:19,  label:'Start here',         desc:'You have time. Pick the single highest-fear question and act on it this week. Everything else follows.' }
+  { min:80, max:100, label:'Launch-ready',      desc:'You have built a lot already. Use this course to test it and improve it.' },
+  { min:60, max:79,  label:'Building momentum', desc:'Many pieces are in motion. Use this course to close the gaps that matter most.' },
+  { min:40, max:59,  label:'Foundational gaps', desc:'Several areas are still empty. Pick two and make real progress this semester.' },
+  { min:20, max:39,  label:'Early stage',       desc:'This is common in week 1, and this course is built for it. Pick one area and start.' },
+  { min:0,  max:19,  label:'Start here',        desc:'Pick the question that worries you most and do its step this week.' }
 ];
-
 const DOMAIN_BANDS = [
   { min:16, max:20, label:'Strong', cls:'chip-strong' },
   { min:12, max:15, label:'Solid',  cls:'chip-solid' },
@@ -531,317 +675,302 @@ const DOMAIN_BANDS = [
   { min:4,  max:7,  label:'Bare',   cls:'chip-bare' }
 ];
 
-/* ── STATE ──────────────────────────────────────────────── */
-let currentQ = 0;
-let answers  = new Array(QUESTIONS.length).fill(null);
-let studentName = '', studentEmail = '';
+/* ── STATE (saved on this device so a refresh loses nothing) ── */
+let S = freshState();
+function freshState() {
+  return { section:'', email:'', name:'', callMe:'', majors:'', semester:'', q:0, o:0,
+           answers: new Array(QUESTIONS.length).fill(null), open: {}, sentAt: null, started: null };
+}
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (_) {} }
+function load() {
+  try {
+    const v = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (v && Array.isArray(v.answers) && v.answers.length === QUESTIONS.length) { S = Object.assign(freshState(), v); return true; }
+  } catch (_) {}
+  return false;
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 /* ── SCREENS ────────────────────────────────────────────── */
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function setProgress() {
+  const done = S.answers.filter(a => a !== null).length + OPEN_QUESTIONS.filter(q => (S.open[q.id] || '').trim().length >= OPEN_MIN).length;
+  document.getElementById('progress-bar').style.width = (done / (QUESTIONS.length + OPEN_QUESTIONS.length) * 100) + '%';
 }
 
 /* ── START ──────────────────────────────────────────────── */
+const SECTIONS = ['001', '029', '033'];
+function pickSection(sec) {
+  S.section = sec;
+  document.querySelectorAll('.section-btn').forEach(b => {
+    const on = b.dataset.sec === sec;
+    b.classList.toggle('selected', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  save();
+}
 function startSurvey() {
-  studentName  = document.getElementById('student-name').value.trim() || 'Student';
-  studentEmail = document.getElementById('student-email').value.trim();
-  currentQ = 0;
-  answers  = new Array(QUESTIONS.length).fill(null);
-  renderQuestion();
-  showScreen('screen-question');
+  const err = document.getElementById('intro-error');
+  if (SECTIONS.indexOf(S.section) === -1) { err.textContent = 'Please tap your section number at the top.'; return; }
+  const name = document.getElementById('student-name').value.trim();
+  if (name.split(/\s+/).length < 2) { err.textContent = 'Please write your first and last name.'; return; }
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  if (!/^[^\s@]+@berklee\.edu$/.test(email)) { err.textContent = 'Please write your Berklee email. It ends in @berklee.edu.'; return; }
+  err.textContent = '';
+  S.name = name;
+  S.email = email;
+  S.callMe = document.getElementById('call-me').value.trim();
+  S.majors = document.getElementById('majors').value.trim();
+  S.semester = document.getElementById('semester').value;
+  if (!S.started) S.started = new Date().toISOString();
+  save();
+  const firstEmpty = S.answers.findIndex(a => a === null);
+  if (firstEmpty === -1) { S.o = 0; renderOpen(); showScreen('screen-open'); return; }
+  S.q = firstEmpty; renderQuestion(); showScreen('screen-question');
 }
 
-/* ── QUESTION ───────────────────────────────────────────── */
+/* ── RATING QUESTIONS ───────────────────────────────────── */
 function renderQuestion() {
-  const q   = QUESTIONS[currentQ];
-  const dom = DOMAINS.find(d => d.id === q.domain);
-  document.getElementById('progress-bar').style.width = (currentQ / QUESTIONS.length * 100) + '%';
-  document.getElementById('domain-label').textContent = 'Domain ' + q.domain + ': ' + dom.name;
-  document.getElementById('q-counter').textContent    = 'Question ' + (currentQ+1) + ' of ' + QUESTIONS.length;
-  document.getElementById('q-text').textContent       = (currentQ+1) + '. ' + q.text;
-
-  const lbls = ['','Not started','Thought about it','Started, partial','Working version','Polished & public'];
+  const q = QUESTIONS[S.q], dom = DOMAINS.find(d => d.id === q.domain);
+  setProgress();
+  document.getElementById('domain-label').textContent = 'Area ' + q.domain + ': ' + dom.name;
+  document.getElementById('q-counter').textContent = 'Question ' + (S.q + 1) + ' of ' + QUESTIONS.length;
+  document.getElementById('q-text').textContent = (S.q + 1) + '. ' + q.text;
+  const lbls = ['', 'Not started', 'Thought about it', 'Started, partial', 'Working version', 'Polished and public'];
   const grid = document.getElementById('rating-grid');
   grid.innerHTML = '';
   for (let r = 1; r <= 5; r++) {
     const btn = document.createElement('button');
-    btn.className = 'rating-btn' + (answers[currentQ] === r ? ' selected' : '');
+    btn.className = 'rating-btn' + (S.answers[S.q] === r ? ' selected' : '');
     btn.innerHTML = '<span class="num">' + r + '</span><span class="lbl">' + lbls[r] + '</span>';
     btn.onclick = () => selectRating(r);
     grid.appendChild(btn);
   }
-
   const canned = document.getElementById('canned-response');
-  if (answers[currentQ] !== null) {
-    canned.textContent = CANNED[answers[currentQ]];
-    canned.classList.add('visible');
-  } else {
-    canned.textContent = '';
-    canned.classList.remove('visible');
-  }
-
-  document.getElementById('btn-next').disabled = answers[currentQ] === null;
-  document.getElementById('btn-back').style.display = currentQ === 0 ? 'none' : '';
-  document.getElementById('btn-next').textContent = currentQ === QUESTIONS.length-1 ? 'See my results' : 'Next →';
+  canned.textContent = S.answers[S.q] !== null ? CANNED[S.answers[S.q]] : '';
+  canned.classList.toggle('visible', S.answers[S.q] !== null);
+  document.getElementById('btn-next').disabled = S.answers[S.q] === null;
+  document.getElementById('btn-next').innerHTML = S.q === QUESTIONS.length - 1 ? 'On to the written questions &rarr;' : 'Next &rarr;';
 }
-
 function selectRating(r) {
-  answers[currentQ] = r;
-  document.querySelectorAll('.rating-btn').forEach((b,i) => b.classList.toggle('selected', i+1===r));
+  S.answers[S.q] = r; save();
+  document.querySelectorAll('.rating-btn').forEach((b, i) => b.classList.toggle('selected', i + 1 === r));
   const canned = document.getElementById('canned-response');
-  canned.textContent = CANNED[r];
-  canned.classList.add('visible');
+  canned.textContent = CANNED[r]; canned.classList.add('visible');
   document.getElementById('btn-next').disabled = false;
+  setProgress();
 }
-
 function nextQuestion() {
-  if (answers[currentQ] === null) return;
-  if (currentQ < QUESTIONS.length-1) { currentQ++; renderQuestion(); window.scrollTo(0,0); }
-  else showResults();
+  if (S.answers[S.q] === null) return;
+  if (S.q < QUESTIONS.length - 1) { S.q++; save(); renderQuestion(); window.scrollTo(0, 0); }
+  else { S.o = 0; save(); renderOpen(); showScreen('screen-open'); }
 }
-
 function prevQuestion() {
-  if (currentQ > 0) { currentQ--; renderQuestion(); window.scrollTo(0,0); }
+  if (S.q > 0) { S.q--; save(); renderQuestion(); window.scrollTo(0, 0); }
   else showScreen('screen-intro');
 }
 
+/* ── WRITTEN QUESTIONS ──────────────────────────────────── */
+function renderOpen() {
+  const q = OPEN_QUESTIONS[S.o];
+  setProgress();
+  document.getElementById('o-counter').textContent = 'Written question ' + (S.o + 1) + ' of ' + OPEN_QUESTIONS.length;
+  document.getElementById('o-text').textContent = q.text;
+  document.getElementById('o-hint').textContent = q.hint;
+  const ta = document.getElementById('o-answer');
+  ta.value = S.open[q.id] || '';
+  document.getElementById('o-error').textContent = '';
+  document.getElementById('o-next').innerHTML = S.o === OPEN_QUESTIONS.length - 1 ? 'See my report &rarr;' : 'Next &rarr;';
+  countOpen();
+  setTimeout(() => ta.focus(), 50);
+}
+function countOpen() {
+  const n = document.getElementById('o-answer').value.trim().split(/\s+/).filter(Boolean).length;
+  document.getElementById('o-count').textContent = n + (n === 1 ? ' word' : ' words') + '. Two to five sentences is a good length.';
+}
+function saveOpen() {
+  S.open[OPEN_QUESTIONS[S.o].id] = document.getElementById('o-answer').value; save(); countOpen(); setProgress();
+}
+function nextOpen() {
+  saveOpen();
+  if ((S.open[OPEN_QUESTIONS[S.o].id] || '').trim().length < OPEN_MIN) {
+    document.getElementById('o-error').textContent = 'Write at least one full sentence. The more specific you are, the better your magazine.';
+    return;
+  }
+  if (S.o < OPEN_QUESTIONS.length - 1) { S.o++; save(); renderOpen(); window.scrollTo(0, 0); }
+  else showResults();
+}
+function prevOpen() {
+  saveOpen();
+  if (S.o > 0) { S.o--; save(); renderOpen(); }
+  else { S.q = QUESTIONS.length - 1; save(); renderQuestion(); showScreen('screen-question'); }
+}
+function editAnswers() { S.q = 0; save(); renderQuestion(); showScreen('screen-question'); }
+
 /* ── RESULTS ────────────────────────────────────────────── */
+function scores() {
+  const total = S.answers.reduce((s, v) => s + v, 0);
+  const domScores = DOMAINS.map(dom => QUESTIONS.reduce((s, q, i) => s + (q.domain === dom.id ? S.answers[i] : 0), 0));
+  return { total, domScores, band: SCORE_BANDS.find(b => total >= b.min && total <= b.max) };
+}
+function threeSteps() {
+  // lowest ratings first, ties broken toward the area with the lowest score
+  const { domScores } = scores();
+  const dIdx = id => DOMAINS.findIndex(d => d.id === id);
+  return S.answers.map((r, i) => ({ idx: i, rating: r }))
+    .sort((a, b) => a.rating - b.rating || domScores[dIdx(QUESTIONS[a.idx].domain)] - domScores[dIdx(QUESTIONS[b.idx].domain)] || a.idx - b.idx)
+    .slice(0, 3);
+}
 function showResults() {
   document.getElementById('progress-bar').style.width = '100%';
-  const total = answers.reduce((s,v) => s+v, 0);
-  const band  = SCORE_BANDS.find(b => total >= b.min && total <= b.max);
-  const date  = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-
-  // Domain scores
-  const domScores = DOMAINS.map(dom => {
-    const idxs = QUESTIONS.map((q,i) => q.domain===dom.id ? i : -1).filter(i=>i>=0);
-    return idxs.reduce((s,i) => s+answers[i], 0);
-  });
-
+  const { total, domScores, band } = scores();
+  const date = new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
   buildScreenResults(total, band, domScores, date);
-  buildPrintSection(total, band, domScores, date);
   buildScreenToolkit();
-
+  buildPrintSection(total, band, domScores, date);
   showScreen('screen-results');
-  window.scrollTo(0,0);
-  setTimeout(() => generateQRCodes(), 100);
-  postToSheets(total, domScores);
+  setTimeout(generateQRCodes, 100);
+  submit(total, domScores);
 }
-
-/* ── SCREEN RESULTS ─────────────────────────────────────── */
+function domRow(dom, score, cls) {
+  const db = DOMAIN_BANDS.find(b => score >= b.min && score <= b.max);
+  const pct = ((score - 4) / 16 * 100).toFixed(1);
+  return cls === 'p1'
+    ? `<div class="p1-domain-row"><div class="p1-domain-name">${dom.id}: ${dom.name}</div><div class="p1-bar-wrap"><div class="p1-bar" style="width:${pct}%"></div></div><div class="p1-score-txt">${score}/20</div><div class="p1-chip ${db.cls}">${db.label}</div></div>`
+    : `<div class="domain-row"><div class="domain-row-name">${dom.id}: ${dom.name}</div><div class="domain-bar-wrap"><div class="domain-bar" style="width:${pct}%"></div></div><div class="domain-score-text">${score}/20</div><div class="domain-band-chip ${db.cls}">${db.label}</div></div>`;
+}
+function metaLine(date) { return esc(S.name) + (S.email ? '  ·  ' + esc(S.email) : '') + (S.section ? '  ·  Section ' + esc(S.section) : '') + (S.majors ? '  ·  ' + esc(S.majors) : '') + '  ·  ' + date; }
 function buildScreenResults(total, band, domScores, date) {
-  document.getElementById('result-meta-screen').textContent = studentName + (studentEmail ? '  ·  ' + studentEmail : '') + '  ·  ' + date;
+  document.getElementById('result-meta-screen').innerHTML = metaLine(date);
   document.getElementById('result-score-screen').textContent = total;
-  document.getElementById('result-band-screen').textContent  = band.label;
-  document.getElementById('result-desc-screen').textContent  = band.desc;
-
-  // Domain breakdown
-  const dEl = document.getElementById('domain-breakdown-screen');
-  dEl.innerHTML = '';
-  DOMAINS.forEach((dom, i) => {
-    const score = domScores[i];
-    const db    = DOMAIN_BANDS.find(b => score >= b.min && score <= b.max);
-    const pct   = ((score-4)/16*100).toFixed(1);
-    dEl.innerHTML += `
-      <div class="domain-row">
-        <div class="domain-row-name">Domain ${dom.id}: ${dom.name}</div>
-        <div class="domain-bar-wrap"><div class="domain-bar" style="width:${pct}%"></div></div>
-        <div class="domain-score-text">${score}/20</div>
-        <div class="domain-band-chip ${db.cls}">${db.label}</div>
-      </div>`;
-  });
-
-  // Full report
-  const rEl = document.getElementById('report-detail-screen');
-  rEl.innerHTML = '';
-  DOMAINS.forEach(dom => {
-    const qs = QUESTIONS.map((q,i)=>({...q,idx:i})).filter(q=>q.domain===dom.id);
-    let cards = qs.map(q => `
-      <div class="report-q-card">
-        <div class="report-q-top">
-          <div class="report-q-rating">${answers[q.idx]}</div>
-          <div class="report-q-text">${q.idx+1}. ${q.text}</div>
-        </div>
-        <div class="report-q-advice">${q.feedback[answers[q.idx]]}</div>
-      </div>`).join('');
-    rEl.innerHTML += `
-      <div class="report-domain-block">
-        <div class="report-domain-title">Domain ${dom.id}: ${dom.name}</div>
-        ${cards}
-      </div>`;
-  });
-}
-
-/* ── SCREEN TOOLKIT ─────────────────────────────────────── */
-function buildScreenToolkit() {
-  const el = document.getElementById('toolkit-screen');
-  el.innerHTML = '';
-  TOOLKIT.forEach(dom => {
-    const cards = dom.links.map(link => {
-      const short = link.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').split('/')[0];
-      return `
-        <a class="toolkit-card" href="${link.url}" target="_blank" rel="noopener">
-          <div class="toolkit-card-label">${link.label}</div>
-          <div class="toolkit-card-desc">${link.desc}</div>
-          <div class="toolkit-card-url">${short}</div>
-        </a>`;
-    }).join('');
-    el.innerHTML += `
-      <div class="toolkit-domain">
-        <div class="toolkit-domain-title">Domain ${dom.domain}: ${dom.name}</div>
-        <div class="toolkit-grid">${cards}</div>
-      </div>`;
-  });
-}
-
-/* ── PRINT SECTION ──────────────────────────────────────── */
-function buildPrintSection(total, band, domScores, date) {
-  const printEl = document.getElementById('print-section');
-  printEl.innerHTML = '';
-
-  // ── PAGE 1 ──
-  const pg1 = document.createElement('div');
-  pg1.className = 'print-pg1';
-
-  // Header
-  const metaLine = studentName + (studentEmail ? '  ·  ' + studentEmail : '') + '  ·  ' + date;
-  let html = `<div class="p1-header"><h2>Real-World Readiness Audit</h2><p>${metaLine}</p></div>`;
-
-  // Score + Domain side by side
-  const bandObj = DOMAIN_BANDS; // reuse
-  let domRows = DOMAINS.map((dom, i) => {
-    const score = domScores[i];
-    const db    = DOMAIN_BANDS.find(b => score >= b.min && score <= b.max);
-    const pct   = ((score-4)/16*100).toFixed(1);
-    return `
-      <div class="p1-domain-row">
-        <div class="p1-domain-name">Domain ${dom.id}: ${dom.name}</div>
-        <div class="p1-bar-wrap"><div class="p1-bar" style="width:${pct}%"></div></div>
-        <div class="p1-score-txt">${score}/20</div>
-        <div class="p1-chip ${db.cls}">${db.label}</div>
-      </div>`;
-  }).join('');
-
-  html += `
-    <div class="p1-top">
-      <div class="p1-score-col">
-        <div class="p1-score-circle">
-          <span class="snum">${total}</span>
-          <span class="sof">out of 100</span>
-        </div>
-        <div class="p1-band-label">${band.label}</div>
-        <div class="p1-band-desc">${band.desc}</div>
-      </div>
-      <div class="p1-domain-col">
-        <div class="p1-domain-heading">Domain Breakdown</div>
-        ${domRows}
-      </div>
-    </div>`;
-
-  // Priority items: rated 1 or 2, or lowest 3 if all >= 3, max 6
-  let priorities = answers.map((r,i)=>({idx:i,rating:r})).filter(x=>x.rating<=2).sort((a,b)=>a.rating-b.rating);
-  if (priorities.length < 3) {
-    const rest = answers.map((r,i)=>({idx:i,rating:r})).filter(x=>x.rating>2).sort((a,b)=>a.rating-b.rating);
-    priorities = [...priorities, ...rest].slice(0,3);
-  }
-  priorities = priorities.slice(0, 6);
-
-  const hasPriorities = priorities.length > 0;
-  const priorityLabel = answers.some(r => r <= 2) ? 'Priority Action Items (rated 1–2)' : 'Your Lowest-Scored Items';
-
-  html += `<div class="p1-priority-heading">${priorityLabel}</div>`;
-  html += priorities.map(p => {
+  document.getElementById('result-band-screen').textContent = band.label;
+  document.getElementById('result-desc-screen').textContent = band.desc;
+  document.getElementById('domain-breakdown-screen').innerHTML = DOMAINS.map((d, i) => domRow(d, domScores[i])).join('');
+  document.getElementById('steps-screen').innerHTML = threeSteps().map(p => {
     const q = QUESTIONS[p.idx];
-    return `
-      <div class="p1-item">
-        <div class="p1-item-num">${p.rating}</div>
-        <div class="p1-item-body">
-          <div class="p1-item-q">${p.idx+1}. ${q.text}</div>
-          <div class="p1-item-advice">${q.feedback[p.rating]}</div>
-        </div>
-      </div>`;
+    return `<div class="report-q-card"><div class="report-q-top"><div class="report-q-rating">${p.rating}</div><div class="report-q-text">${p.idx + 1}. ${q.text}</div></div><div class="report-q-advice">${q.feedback[p.rating]}</div></div>`;
   }).join('');
-
-  html += `<div class="p1-footer">A high score does not mean you are ready. A low score does not mean you are behind. The score is a map, not a verdict. &nbsp;&nbsp; Prof. Kramer Gibson · Berklee College of Music</div>`;
-
-  pg1.innerHTML = html;
-  printEl.appendChild(pg1);
-
-  // ── PAGE 2 ──
-  const pg2 = document.createElement('div');
-  pg2.className = 'print-pg2 print-page-break';
-
-  let html2 = `
-    <div class="p2-header">
-      <h2>Your Resource Toolkit</h2>
-      <p>Free, authoritative resources for every domain. Scan the QR code or type the URL.</p>
-    </div>`;
-
-  TOOLKIT.forEach(dom => {
-    const items = dom.links.map((link, li) => {
-      const short = link.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').split('/')[0];
-      const qrId  = `qr-${dom.domain.toLowerCase()}-${li}`;
-      return `
-        <div class="p2-item">
-          <div class="p2-qr" id="${qrId}"></div>
-          <div class="p2-text">
-            <div class="p2-label">${link.label}</div>
-            <div class="p2-desc">${link.desc}</div>
-            <div class="p2-url">${link.url}</div>
-          </div>
-        </div>`;
+  document.getElementById('report-detail-screen').innerHTML = DOMAINS.map(dom => {
+    const cards = QUESTIONS.map((q, i) => ({ ...q, idx: i })).filter(q => q.domain === dom.id).map(q => `
+      <div class="report-q-card"><div class="report-q-top"><div class="report-q-rating">${S.answers[q.idx]}</div><div class="report-q-text">${q.idx + 1}. ${q.text}</div></div><div class="report-q-advice">${q.feedback[S.answers[q.idx]]}</div></div>`).join('');
+    return `<div class="report-domain-block"><div class="report-domain-title">Area ${dom.id}: ${dom.name}</div>${cards}</div>`;
+  }).join('');
+  document.getElementById('about-screen').innerHTML = OPEN_QUESTIONS.map(q =>
+    `<div class="about-block"><div class="about-q">${q.text}</div><div class="about-a">${esc(S.open[q.id] || '')}</div></div>`).join('');
+}
+function buildScreenToolkit() {
+  document.getElementById('toolkit-screen').innerHTML = TOOLKIT.map(dom => {
+    const cards = dom.links.map(link => {
+      const short = link.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').split('/')[0];
+      return `<a class="toolkit-card" href="${link.url}" target="_blank" rel="noopener"><div class="toolkit-card-label">${link.label}</div><div class="toolkit-card-desc">${link.desc}</div><div class="toolkit-card-url">${short}</div></a>`;
     }).join('');
-
-    html2 += `
-      <div class="p2-domain">
-        <div class="p2-domain-title">Domain ${dom.domain}: ${dom.name}</div>
-        <div class="p2-grid">${items}</div>
-      </div>`;
-  });
-
-  html2 += `<div class="p2-footer">Prof. Kramer Gibson &nbsp;·&nbsp; Berklee College of Music &nbsp;·&nbsp; LHUM400 Summer 2026</div>`;
-
-  pg2.innerHTML = html2;
-  printEl.appendChild(pg2);
+    return `<div class="toolkit-domain"><div class="toolkit-domain-title">Area ${dom.domain}: ${dom.name}</div><div class="toolkit-grid">${cards}</div></div>`;
+  }).join('');
 }
 
-/* ── QR CODES ───────────────────────────────────────────── */
+/* ── PRINT (page 1 report, page 2 about you, then resources with QR codes) ── */
+function buildPrintSection(total, band, domScores, date) {
+  const steps = threeSteps().map(p => {
+    const q = QUESTIONS[p.idx];
+    return `<div class="p1-item"><div class="p1-item-num">${p.rating}</div><div class="p1-item-body"><div class="p1-item-q">${p.idx + 1}. ${q.text}</div><div class="p1-item-advice">${q.feedback[p.rating]}</div></div></div>`;
+  }).join('');
+  const all = QUESTIONS.map((q, i) => `<div class="p1-item"><div class="p1-item-num">${S.answers[i]}</div><div class="p1-item-body"><div class="p1-item-q">${i + 1}. ${q.text}</div></div></div>`).join('');
+  const about = OPEN_QUESTIONS.map(q => `<div class="p-about-item"><div class="p-about-q">${q.text}</div><div class="p-about-a">${esc(S.open[q.id] || '')}</div></div>`).join('');
+  const res = TOOLKIT.map(dom => {
+    const items = dom.links.map((link, li) => {
+      const short = link.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+      return `<div class="p2-item"><div class="p2-qr" id="qr-${dom.domain.toLowerCase()}-${li}"></div><div class="p2-text"><div class="p2-label">${link.label}</div><div class="p2-desc">${link.desc}</div><div class="p2-url">${short}</div></div></div>`;
+    }).join('');
+    return `<div class="p2-domain"><div class="p2-domain-title">Area ${dom.domain}: ${dom.name}</div><div class="p2-grid">${items}</div></div>`;
+  }).join('');
+  const foot = 'Assistant Professor Kramer Gibson - Berklee College of Music - Liberal Arts and Sciences Dept. - 雾山眺';
+  document.getElementById('print-section').innerHTML = `
+    <div class="p1-header"><h2>Real-World Readiness Audit, Week 1</h2><p>${metaLine(date)}</p></div>
+    <div class="p1-top">
+      <div class="p1-score-col"><div class="p1-score-circle"><span class="snum">${total}</span><span class="sof">out of 100</span></div><div class="p1-band-label">${band.label}</div><div class="p1-band-desc">${band.desc}</div></div>
+      <div class="p1-domain-col"><div class="p1-domain-heading">Areas</div>${DOMAINS.map((d, i) => domRow(d, domScores[i], 'p1')).join('')}</div>
+    </div>
+    <div class="p1-priority-heading">Your three steps for this week</div>${steps}
+    <div class="p-all"><div class="p1-priority-heading" style="margin-top:8pt">All 20 ratings</div><div class="p2-grid">${all}</div></div>
+    <div class="p1-footer">We take this audit again in week 15. ${foot}</div>
+    <div class="p-about"><h2>About you</h2><p>Your four written answers. Professor Gibson uses them to build your Momentum magazine.</p>${about}</div>
+    <div class="print-page-break"></div>
+    <div class="p2-header"><h2>Resources</h2><p>Scan a code to open the page. Links checked December 2026.</p></div>${res}
+    <div class="p2-footer">${foot}</div>`;
+}
 function generateQRCodes() {
-  TOOLKIT.forEach(dom => {
-    dom.links.forEach((link, li) => {
-      const id = `qr-${dom.domain.toLowerCase()}-${li}`;
-      const el = document.getElementById(id);
-      if (!el || el.children.length > 0) return;
-      if (typeof QRCode === 'undefined') {
-        el.innerHTML = `<div class="p2-qr-fallback">Visit:<br>${link.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]}</div>`;
-        return;
-      }
-      new QRCode(el, { text: link.url, width: 90, height: 90, colorDark: '#1c2b4a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-    });
-  });
+  if (typeof QRCode === 'undefined') return;
+  TOOLKIT.forEach(dom => dom.links.forEach((link, li) => {
+    const el = document.getElementById(`qr-${dom.domain.toLowerCase()}-${li}`);
+    if (!el || el.childNodes.length) return;
+    new QRCode(el, { text: link.url, width: 90, height: 90, colorDark: '#1c2b4a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  }));
 }
-
-/* ── RESTART ────────────────────────────────────────────── */
 function restartSurvey() {
-  currentQ = 0;
-  answers  = new Array(QUESTIONS.length).fill(null);
+  if (!confirm('Start over? This clears every answer on this device.')) return;
+  S = freshState(); save();
+  ['student-name', 'call-me', 'majors', 'semester'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('resume-note').classList.remove('visible');
   document.getElementById('progress-bar').style.width = '0%';
   showScreen('screen-intro');
-  window.scrollTo(0,0);
 }
 
-/* ── SHEETS POST ────────────────────────────────────────── */
-function postToSheets(total, domScores) {
-  if (!CONFIG.gasEndpoint) return;
-  const payload = {
-    timestamp: new Date().toISOString(),
-    studentName, studentEmail, totalScore: total,
-    domainA: domScores[0], domainB: domScores[1], domainC: domScores[2],
-    domainD: domScores[3], domainE: domScores[4]
+/* ── SEND TO KRAMER'S SHEET ─────────────────────────────── */
+// Column names must match readiness-audit-question-ids.json (the Momentum intake reads them).
+function payload(total, domScores) {
+  const p = {
+    'Submitted': new Date().toISOString(),
+    'Section': S.section,
+    'Your full name': S.name,
+    'Your Berklee email': S.email,
+    'What name should your magazine call you?': S.callMe,
+    'Your major or majors': S.majors,
+    'Which semester are you in at Berklee?': S.semester
   };
-  QUESTIONS.forEach((_, i) => payload['q'+(i+1)] = answers[i]);
-  fetch(CONFIG.gasEndpoint, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) }).catch(()=>{});
+  OPEN_QUESTIONS.forEach(q => p[q.text] = (S.open[q.id] || '').trim());
+  QUESTIONS.forEach((q, i) => p['Q' + String(i + 1).padStart(2, '0') + ' ' + q.text] = S.answers[i]);
+  DOMAINS.forEach((d, i) => p['Area ' + d.id + ' ' + d.name] = domScores[i]);
+  p['Total score'] = total;
+  return p;
+}
+function setSend(text, status, cls) {
+  document.getElementById('send-text').innerHTML = text;
+  const st = document.getElementById('send-status');
+  st.textContent = status || ''; st.className = 'send-status' + (cls ? ' ' + cls : '');
+}
+async function submit(total, domScores) {
+  if (!CONFIG.endpoint) {
+    setSend('Save this report as a PDF with the button at the bottom, then upload the PDF to the week 1 assignment on Canvas.', '');
+    return;
+  }
+  setSend('Sending your answers to Professor Gibson. Also save the PDF for yourself with the button at the bottom.', 'Sending...');
+  const body = JSON.stringify(payload(total, domScores));
+  try {
+    const r = await fetch(CONFIG.endpoint, { method: 'POST', body });   // text/plain: no preflight
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'not ok');
+  } catch (e) {
+    try { await fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', body }); }
+    catch (e2) { setSend('Your answers did not send. Save the PDF with the button at the bottom and upload it to Canvas.', 'Not sent. Check your connection and press Change my answers, then finish again to retry.', 'err'); return; }
+  }
+  S.sentAt = new Date().toISOString(); save();
+  setSend('Your answers are with Professor Gibson. If you change an answer, finish again and the new version replaces the old one. Save the PDF for yourself too.',
+          'Sent ' + new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' }) + '.', 'ok');
+}
+
+/* ── BOOT ───────────────────────────────────────────────── */
+if (load()) {
+  if (S.section) pickSection(S.section);
+  document.getElementById('student-name').value = S.name;
+  document.getElementById('email').value = S.email;
+  document.getElementById('call-me').value = S.callMe;
+  document.getElementById('majors').value = S.majors;
+  document.getElementById('semester').value = S.semester;
+  if (S.answers.some(a => a !== null)) document.getElementById('resume-note').classList.add('visible');
+  setProgress();
 }
 </script>
 </body>
